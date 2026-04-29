@@ -71,6 +71,10 @@ This script handles the CPU-intensive phase:
 - **Terminal Monitor**: `python monitor.py` provides a live-updating CLI dashboard.
 - **Web Dashboard**: `start_dashboard.sh` launches a Flask app and a Cloudflare Tunnel. This provides a public, mobile-friendly URL with a "Glassmorphism" UI to track progress from anywhere.
 
+### Web Dashboard Preview
+
+![Web Dashboard](docs/images/dashboard.png)
+
 ### Cluster Control
 - **Resume Capability**: Because workers check Redis and local storage before acting, you can stop and start the cluster at any time. Work is never duplicated.
 - **Graceful Stop**: `stop_jobs.sh` loops through all nodes and kills the active tmux sessions, pausing the entire cluster safely.
