@@ -16,7 +16,7 @@ The system follows a **Master-Worker Architecture** with a centralized state:
 
 ```mermaid
 graph TD
-    subgraph MasterNode [Master Node]
+    subgraph MasterNode ["Master Node"]
         direction TB
         Orchestrator[distribute_jobs.sh]
         Redis[(Redis State DB)]
@@ -28,7 +28,7 @@ graph TD
         Tunnel <--> Dashboard
     end
 
-    subgraph WorkerNode [Worker Nodes (x32)]
+    subgraph WorkerNode ["Worker Nodes (x32)"]
         direction TB
         Download[download_single_item.py]
         Splitter[node_split_worker.py]
