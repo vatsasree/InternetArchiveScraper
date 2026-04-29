@@ -12,6 +12,49 @@ The system follows a **Master-Worker Architecture** with a centralized state:
 - **Worker Nodes (32 Nodes)**: Perform the heavy lifting—network-bound downloads and CPU-bound PDF-to-image splitting.
 - **Centralized State**: A Redis instance ensures that no two nodes work on the same ID and that progress is preserved even if the cluster restarts.
 
+### Architecture Diagram
+
+```mermaid
+graph TD
+    subgraph MasterNode [Master Node]
+        direction TB
+        Orchestrator[distribute_jobs.sh]
+        Redis[(Redis State DB)]
+        Dashboard[Web Dashboard - Flask]
+        Tunnel[Cloudflare Tunnel]
+        
+        Orchestrator --> Redis
+        Dashboard <--> Redis
+        Tunnel <--> Dashboard
+    end
+
+    subgraph WorkerNode [Worker Nodes (x32)]
+        direction TB
+        Download[download_single_item.py]
+        Splitter[node_split_worker.py]
+        Storage[(Local NVMe Storage)]
+        
+        Download --> Storage
+        Splitter --> Storage
+    end
+
+    %% Communication Flows
+    Orchestrator -- "SCP / SSH" --> WorkerNode
+    Download <--> Redis
+    Splitter <--> Redis
+    
+    %% External Data
+    Download -- "HTTPS GET" --> IA[Internet Archive]
+    
+    %% Styling
+    style MasterNode fill:#f0f7ff,stroke:#0056b3,stroke-width:2px
+    style WorkerNode fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Redis fill:#ffe5e5,stroke:#c00,stroke-width:2px
+    style IA fill:#fff,stroke:#333,stroke-dasharray: 5 5
+```
+
+---
+
 ---
 
 ## 2. Technology Stack
