@@ -1,0 +1,1 @@
+ia search 'mediatype:"texts" AND language:(Marathi OR Urdu OR Tamil OR Hindi OR Sanskrit OR Telugu OR Bengali OR Kannada OR Gujarati OR Oriya OR Malayalam OR Punjabi OR Assamese OR Sindhi OR Manipuri OR Kashmiri OR Khasi)' --itemlist > all_archive_ids.txt
