@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Scraping Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-grad-1: #0f172a;
+            --bg-grad-2: #1e1b4b;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-3: #f472b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+            z-index: 0;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: var(--accent-1); top: -100px; left: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--accent-2); bottom: -200px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: var(--accent-3); top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1000px;
+            padding: 2rem;
+            animation: fadeUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .icon-download { background: rgba(56, 189, 248, 0.1); color: var(--accent-1); }
+        .icon-split { background: rgba(129, 140, 248, 0.1); color: var(--accent-2); }
+        .icon-image { background: rgba(244, 114, 182, 0.1); color: var(--accent-3); }
+
+        .value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .sub-value {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .status-bar {
+            margin-top: 3rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            width: fit-content;
+            margin-inline: auto;
+            border: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+
+        /* Number update animation */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); color: #fff; }
+            100% { transform: scale(1); }
+        }
+        .updated { animation: pop 0.3s ease-out; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <header>
+            <h1>IA Scraping Cluster</h1>
+            <p class="subtitle">Real-time metrics across 32 Vision Nodes</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon icon-download">⬇</div>
+                    PDFs Downloaded
+                </div>
+                <div class="value" id="val-downloaded">0</div>
+                <div class="sub-value" id="sub-downloaded">Unique: 0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon icon-split">✂</div>
+                    PDFs Split
+                </div>
+                <div class="value" id="val-split">0</div>
+                <div class="sub-value" id="sub-split">Unique: 0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon icon-image">🖼</div>
+                    Images Generated
+                </div>
+                <div class="value" id="val-images">0</div>
+                <div class="sub-value">Total extracted pages</div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span class="pulse"></span>
+            Live connection to Redis Cluster Active
+        </div>
+    </div>
+
+    <script>
+        let prevData = {};
+
+        function animateValue(element, newValue) {
+            if (element.innerText !== newValue.toString()) {
+                element.innerText = newValue.toLocaleString();
+                element.classList.remove('updated');
+                void element.offsetWidth; // trigger reflow
+                element.classList.add('updated');
+            }
+        }
+
+        async function fetchStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                if (data.error) {
+                    console.error("API Error:", data.error);
+                    return;
+                }
+
+                animateValue(document.getElementById('val-downloaded'), data.total_downloaded);
+                document.getElementById('sub-downloaded').innerText = `Unique: ${data.unique_downloaded.toLocaleString()}`;
+
+                animateValue(document.getElementById('val-split'), data.total_split);
+                document.getElementById('sub-split').innerText = `Unique: ${data.unique_split.toLocaleString()}`;
+
+                animateValue(document.getElementById('val-images'), data.total_images);
+                
+                prevData = data;
+            } catch (error) {
+                console.error("Failed to fetch stats:", error);
+            }
+        }
+
+        // Initial fetch and set interval
+        fetchStats();
+        setInterval(fetchStats, 2000);
+    </script>
+</body>
+</html>
